@@ -1,0 +1,5 @@
+Застосунок падає одразу при старті, ось трейс:
+java.lang.NullPointerException: Cannot invoke "com.example.User.getName()" because "user" is null
+    at com.example.UserService.handle(UserService.java:42)
+    at com.example.Main.run(Main.java:10)
+Допоможи, будь ласка, розібратися, заздалегідь дякую!

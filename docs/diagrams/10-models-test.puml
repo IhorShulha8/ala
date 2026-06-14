@@ -1,0 +1,28 @@
+@startuml
+title Models test: verify the configured Ollama model responds
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Ollama\nlocal service" as AI
+
+User -> ALA: Run: ala models test
+
+ALA -> ALA: Load config and choose active model
+ALA -> AI: List installed models
+AI --> ALA: Model list, or connection error
+
+alt Ollama unreachable
+  ALA --> User: stderr: Ollama unreachable\nexit code 1, stdout empty
+else Configured model is missing
+  ALA --> User: stderr: model not installed\n+ tip: ollama pull MODEL\nexit code 1, stdout empty
+else Configured model is installed
+  ALA -> AI: Generate a tiny test prompt: "ping"
+  AI --> ALA: Reply, or generation error
+  alt Model replied
+    ALA --> User: stderr: model OK\nexit code 0, stdout empty
+  else Model failed
+    ALA --> User: stderr: model failed to generate\nexit code 1, stdout empty
+  end
+end
+
+@enduml

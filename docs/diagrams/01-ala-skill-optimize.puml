@@ -1,0 +1,41 @@
+@startuml
+title /ala in Claude Code: optimize the prompt before Claude sees it
+
+actor "You" as User
+participant "Claude Code" as Claude
+participant "ALA\n(local CLI)" as ALA
+participant "Ollama model\n(local AI)" as AI
+
+User -> Claude: Type: /ala your prompt\n(plain Ukrainian / Russian + English)
+Claude -> ALA: Run ala optimize --skill-mode --fail-closed\nwith the prompt text
+
+note over ALA
+  Before calling the model:
+  - protect code, URLs, logs, commands and identifiers
+  - keep ordinary file paths visible in /ala mode,
+    then validate that they were not lost
+  - detect the request type with rules, not with AI
+end note
+
+ALA -> AI: Rewrite the request as concise English
+AI --> ALA: English request, or an error / empty reply
+ALA -> ALA: Restore protected text and validate the result
+
+alt Unsupported input or optimization failed
+  ALA --> Claude: No prompt text on stdout
+  Claude --> User: Ask the user to run ala optimize in a terminal
+  note right of User
+    The raw prompt is not forwarded into Claude's task context.
+    /ala is for plain prompts; use terminal ala optimize
+    for shell commands, $, backticks or $(...).
+  end note
+else Valid optimized prompt
+  ALA --> Claude: Only the optimized English prompt on stdout
+  Claude --> User: Claude works on that optimized prompt
+  note right of Claude
+    Token counts are local estimates.
+    Protected technical text is kept unchanged.
+  end note
+end
+
+@enduml

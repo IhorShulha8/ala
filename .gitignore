@@ -1,0 +1,26 @@
+# Build artifacts
+/bin/
+/ala
+
+# Logs
+*.log
+
+# Generated knowledge graph
+/graphify-out/
+
+# Editor / IDE
+/.idea/
+/.codex/
+
+# Local AI-assistant and working docs (not part of the published project)
+/.claude/
+/CLAUDE.md
+/AGENTS.md
+/PROMPTS.md
+
+# Internal design docs — kept locally for reference, not published
+/ALA_TECHNICAL_SPECIFICATION.md
+/ALA_DECISIONS.md
+/impl-plan.md
+/spike/
+.DS_Store

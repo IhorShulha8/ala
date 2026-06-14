@@ -1,0 +1,24 @@
+@startuml
+title Install the /ala skill for Claude Code
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Your computer\nfiles and folders" as FS
+
+User -> ALA: Run: ala install\n(add --project for this project only)
+ALA -> FS: Create .claude/skills/ala
+ALA -> FS: Write SKILL.md\n(the /ala skill instructions)
+ALA -> FS: Write .ala_version\n(marker for update and uninstall)
+
+alt Files cannot be written
+  ALA --> User: stderr: error message\nexit code 1
+else Skill installed
+  ALA --> User: stderr: installed location\n+ use /ala in Claude Code\n+ start a new conversation if needed\n+ optional: ala tr hook install
+end
+
+note right of User
+  ala install does not enable response translation.
+  The experimental translation hook is opt-in.
+end note
+
+@enduml

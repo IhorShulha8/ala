@@ -1,0 +1,25 @@
+@startuml
+title Manual translation: translate English text from the terminal
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Ollama model\nlocal AI" as AI
+
+User -> ALA: Run: ala tr "English text"\n(or stdin / --file)
+ALA -> ALA: Load config and validate\nresponse_translation_language
+ALA -> ALA: Split input into prose and verbatim blocks\n(code blocks and tables stay unchanged)
+
+loop For each prose block
+  ALA -> AI: Translate prose into the configured language
+  AI --> ALA: Translated prose, empty reply, or error
+end
+
+alt No prose could be translated
+  ALA --> User: stderr: warning
+  ALA --> User: exit code 1, stdout empty
+else Translation ready
+  ALA --> User: stdout: translated text only
+  ALA --> User: stderr: short status note
+end
+
+@enduml

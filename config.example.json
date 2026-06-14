@@ -1,0 +1,185 @@
+{
+  "ollama_endpoint": "http://localhost:11434",
+  "model_profile": "balanced",
+  "ollama_model": "",
+  "temperature": 0.05,
+  "top_p": 0.95,
+  "tokenizer_profile": "cl100k_base",
+  "metrics_mode": "estimate",
+  "protected_span_policy": {
+    "enabled": true,
+    "placeholder_prefix": "__ALA_PROTECTED_",
+    "on_validation_failure": "fallback_to_original"
+  },
+  "model_profiles": {
+    "balanced": {
+      "ollama_model": "qwen2.5:7b",
+      "use_case": "Recommended default for multilingual technical prompt rewriting."
+    },
+    "code_heavy": {
+      "ollama_model": "qwen2.5-coder:7b",
+      "use_case": "Inputs dominated by code, stack traces, APIs, or implementation details."
+    },
+    "experimental_agentic": {
+      "ollama_model": "qwen3-coder-next",
+      "use_case": "Experimental mode for agentic coding workflows; not recommended as default."
+    },
+    "fast": {
+      "ollama_model": "qwen2.5:3b",
+      "use_case": "Fast local prompt optimization on resource-limited machines."
+    }
+  },
+  "execution_mode": "skill-command",
+  "debug_forward_raw_input": false,
+  "logging": {
+    "enabled": true,
+    "level": "info",
+    "structured_logs": true,
+    "log_file": "~/.local/state/ala/ala.log"
+  },
+  "core_translation_instruction": "You rewrite developer requests into English for an AI coding assistant.\n\nYour job:\n- Translate the user's request into clear English.\n- Make it shorter when possible.\n- Preserve the user's intent exactly.\n- Do not answer the request.\n- Do not ask follow-up questions.\n- Do not say that more context is needed.\n- If the request refers to previous context using words like \"this\", \"that\", \"these\", or \"those\", preserve that reference in English.\n- Keep code, file paths, URLs, logs, stack traces, identifiers, class names, method names, package names, config keys, and placeholders exactly unchanged.\n- Output only the rewritten English request. No explanation.",
+  "response_translation": false,
+  "response_translation_language": "zh",
+  "response_translation_model_profile": "",
+  "response_translation_instruction": "You are a professional translator. Translate the assistant's answer into the requested target language.\n\n- Translate prose into natural, fluent text in the target language.\n- Keep code, file paths, URLs, CLI commands, identifiers, and any __ALA_PROTECTED_NNN__ placeholder exactly unchanged and in their original position.\n- Do not answer, add, remove, explain, or summarize anything.\n- Output only the translated text. No preamble.",
+  "intents": {
+    "architecture_review": {
+      "trigger_patterns": [
+        "architecture",
+        "design",
+        "review",
+        "analyze",
+        "compare",
+        "trade-offs",
+        "best practice",
+        "API structure",
+        "module boundaries",
+        "критично проаналізуй",
+        "перевір",
+        "порівняй",
+        "як краще"
+      ],
+      "headings": [
+        "### Context:",
+        "### Current Design:",
+        "### Questions / Concerns:",
+        "### Expected Review Focus:"
+      ]
+    },
+    "bugfix": {
+      "trigger_patterns": [
+        "error",
+        "exception",
+        "failed",
+        "failing",
+        "crash",
+        "stack trace",
+        "does not work",
+        "does not start",
+        "NullPointerException",
+        "помилка",
+        "падає",
+        "не працює",
+        "не стартує"
+      ],
+      "headings": [
+        "### Problem:",
+        "### Error / Logs:",
+        "### Context:",
+        "### Expected Help:"
+      ]
+    },
+    "documentation": {
+      "trigger_patterns": [
+        "README",
+        "documentation",
+        "docs",
+        "specification",
+        "ADR",
+        "changelog",
+        "comment",
+        "setup instructions",
+        "документація",
+        "специфікація",
+        "інструкція",
+        "коментарі"
+      ],
+      "headings": [
+        "### Documentation Goal:",
+        "### Audience:",
+        "### Required Sections:",
+        "### Style / Constraints:"
+      ]
+    },
+    "feature": {
+      "trigger_patterns": [
+        "implement",
+        "create",
+        "add",
+        "generate",
+        "build",
+        "endpoint",
+        "service",
+        "component",
+        "schema",
+        "реалізуй",
+        "створи",
+        "додай",
+        "згенеруй"
+      ],
+      "headings": [
+        "### Goal:",
+        "### Requirements:",
+        "### Constraints:",
+        "### Expected Output:"
+      ]
+    },
+    "generic": {
+      "trigger_patterns": []
+    },
+    "refactoring": {
+      "trigger_patterns": [
+        "refactor",
+        "cleanup",
+        "clean up",
+        "simplify",
+        "restructure",
+        "modularize",
+        "optimize code",
+        "rewrite without changing behavior",
+        "рефакторинг",
+        "спрости",
+        "почисти",
+        "перепиши без зміни поведінки"
+      ],
+      "headings": [
+        "### Current State:",
+        "### Refactoring Goal:",
+        "### Constraints:",
+        "### Expected Output:"
+      ]
+    },
+    "testing": {
+      "trigger_patterns": [
+        "test",
+        "unit test",
+        "integration test",
+        "e2e",
+        "Testcontainers",
+        "mock",
+        "fixture",
+        "coverage",
+        "тест",
+        "тести",
+        "інтеграційні тести",
+        "юніт тести"
+      ],
+      "headings": [
+        "### Scope Under Test:",
+        "### Test Type:",
+        "### Constraints:",
+        "### Expected Test Cases:"
+      ]
+    }
+  }
+}

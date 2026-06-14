@@ -1,0 +1,20 @@
+@startuml
+title Config init: create the default ALA config file
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Your computer\nfiles and folders" as FS
+
+User -> ALA: Run: ala config init
+
+ALA -> FS: Check ~/.config/ala/config.json
+
+alt Config file already exists
+  ALA --> User: stderr: not overwriting existing config\nexit code 1, stdout empty
+else No config file yet
+  ALA -> FS: Create ~/.config/ala
+  ALA -> FS: Write config.json with default values
+  ALA --> User: stderr: wrote default config path\nexit code 0, stdout empty
+end
+
+@enduml

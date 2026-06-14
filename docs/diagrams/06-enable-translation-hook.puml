@@ -1,0 +1,24 @@
+@startuml
+title Turn on optional response translation (experimental)
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Claude Code settings" as Settings
+participant "ALA config file" as Config
+
+User -> ALA: Run: ala tr hook install\n(add --project for this project only)
+
+ALA -> Settings: Write .claude/hooks/ala-stop.sh
+ALA -> Settings: Register one Stop hook entry\n(merge safely; do not duplicate)
+ALA -> Config: Create config if missing
+ALA -> Config: Set response_translation = true\n(default language: zh)
+
+ALA --> User: stderr: hook installed or already installed\n+ enabled language + config path
+
+note right of User
+  Change language: ala tr lang CODE
+  Pause translation: ala tr off
+  Remove hook: ala tr hook uninstall
+end note
+
+@enduml

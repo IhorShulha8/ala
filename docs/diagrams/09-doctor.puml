@@ -1,0 +1,31 @@
+@startuml
+title Doctor: check config, Ollama, model and logs
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Ollama\nlocal service" as AI
+
+User -> ALA: Run: ala doctor
+
+ALA -> ALA: 1. Load and validate config file
+
+ALA -> AI: 2. List installed models
+AI --> ALA: Model list, or connection error
+
+alt Ollama unreachable
+  ALA -> ALA: Mark Ollama check FAIL
+else Ollama reachable
+  ALA -> ALA: Mark Ollama check OK
+  alt Configured model is installed
+    ALA -> ALA: Mark model check OK
+  else Configured model is missing
+    ALA -> ALA: Mark model check FAIL\n(tip: ollama pull MODEL)
+  end
+end
+
+ALA -> ALA: 3. Check log directory is writable
+
+ALA --> User: stderr: OK / FAIL checklist\nstdout: empty
+ALA --> User: exit code 0 only if every check passed
+
+@enduml

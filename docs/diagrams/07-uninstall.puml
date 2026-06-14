@@ -1,0 +1,24 @@
+@startuml
+title Uninstall the /ala skill and any ALA translation hook
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Your computer\nfiles and folders" as FS
+participant "Claude Code settings" as Settings
+
+User -> ALA: Run: ala uninstall\n(add --project for this project only)
+
+ALA -> FS: Check .claude/skills/ala
+
+alt Skill folder does not exist
+  ALA --> User: stderr: nothing to uninstall\nexit code 1
+else Folder exists but has no .ala_version marker
+  ALA --> User: stderr: refusing to delete\nexit code 1
+else Safe to remove
+  ALA -> FS: Delete the ALA skill folder
+  ALA -> FS: Remove .claude/hooks/ala-stop.sh if present
+  ALA -> Settings: Remove only the ALA Stop hook entry\n(keep unrelated hooks)
+  ALA --> User: stderr: removed summary
+end
+
+@enduml

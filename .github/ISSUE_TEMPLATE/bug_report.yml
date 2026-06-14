@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a problem with ALA
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug. Please complete the fields below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: When I run `ala optimize ...`, I expected X but got Y.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands and input (redact any secrets).
+      placeholder: |
+        1. ala optimize "..."
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `ala doctor`
+      description: Helps diagnose environment/Ollama issues. Paste the full output.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: ALA version
+      description: Output of `ala version`.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and Go version
+      placeholder: "macOS 14.6 (arm64), go1.25.1"
+    validations:
+      required: true

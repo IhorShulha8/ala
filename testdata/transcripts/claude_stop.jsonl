@@ -1,0 +1,4 @@
+{"type":"user","message":{"role":"user","content":"привіт"}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_1","name":"Bash","input":{"command":"echo hi"}}]}}
+{"type":"assistant","message":{"role":"assistant","content":[]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"First paragraph."},{"type":"text","text":"Second paragraph."}]}}

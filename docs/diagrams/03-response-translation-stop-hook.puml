@@ -1,0 +1,45 @@
+@startuml
+title Optional response translation (experimental): translate Claude's answer
+
+participant "Claude Code" as Claude
+participant "ALA\nStop hook" as ALA
+participant "Ollama model\n(local AI)" as AI
+actor "You" as User
+
+note over Claude, ALA
+  Disabled by default.
+  Turn on with: ala tr hook install
+  Change language with: ala tr lang CODE
+end note
+
+Claude -> ALA: Stop-hook JSON\n(transcript_path + stop_hook_active)
+
+alt Hook is already active
+  ALA --> Claude: Do nothing\n(loop guard)
+else Hook is not active
+  ALA -> ALA: Load config and check response_translation
+  alt Feature is off or config is missing
+    ALA --> Claude: Do nothing
+  else Feature is on
+    ALA -> ALA: Read latest assistant answer from transcript
+    ALA -> ALA: Split answer into prose and verbatim blocks\n(code blocks, tables and indented blocks stay unchanged)
+    loop For each prose block
+      ALA -> AI: Translate prose into the configured language
+      AI --> ALA: Translated prose, or an error
+    end
+    alt Nothing could be translated
+      ALA --> Claude: Do nothing
+    else Translation ready
+      ALA --> Claude: Return a block decision\nwith the translated follow-up text
+      Claude --> User: Original English answer,\nthen a translated copy as a follow-up
+    end
+  end
+end
+
+note right of User
+  Experimental and display-only:
+  the original answer is not changed,
+  and the extra translation uses output tokens.
+end note
+
+@enduml

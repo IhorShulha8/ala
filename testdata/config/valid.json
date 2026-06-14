@@ -1,0 +1,15 @@
+{
+  "ollama_endpoint": "http://localhost:11434",
+  "ollama_model": "qwen2.5-coder:7b",
+  "temperature": 0.05,
+  "top_p": 0.95,
+  "tokenizer_profile": "cl100k_base",
+  "metrics_mode": "estimate",
+  "execution_mode": "skill-command",
+  "response_translation_language": "zh",
+  "protected_span_policy": {
+    "enabled": true,
+    "placeholder_prefix": "__ALA_PROTECTED_",
+    "on_validation_failure": "fallback_to_original"
+  }
+}

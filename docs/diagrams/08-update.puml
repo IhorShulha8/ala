@@ -1,0 +1,37 @@
+@startuml
+title Update ALA and refresh installed /ala skills
+
+actor "You" as User
+participant "ALA\nlocal CLI" as ALA
+participant "Go toolchain\nand network" as Go
+participant "Your computer\nfiles and folders" as FS
+
+User -> ALA: Run: ala update
+
+ALA -> FS: Check whether global / project skills\nhave an .ala_version marker
+ALA -> Go: go install github.com/IhorShulha8/ala/cmd/ala@latest
+Go --> ALA: Fresh ala binary in GOPATH/GOBIN
+
+alt Installed binary path is the current running binary
+  ALA -> ALA: Current binary is already the Go-installed one
+else Installed binary is elsewhere
+  ALA -> FS: Replace the current binary from the Go-installed binary\n(use a temporary file before rename)
+end
+
+opt Global /ala skill was installed
+  ALA -> FS: Re-run installed ala install\n(refresh global skill files)
+end
+
+opt Project /ala skill was installed
+  ALA -> FS: Re-run installed ala install --project\n(refresh project skill files)
+end
+
+ALA --> User: stderr: update summary\n(binary, skills, preserved log path)
+
+note right of User
+  ala update refreshes installed skills.
+  It does not install or enable the experimental
+  response translation hook.
+end note
+
+@enduml

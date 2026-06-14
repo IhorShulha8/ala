@@ -1,0 +1,39 @@
+@startuml
+title Standalone ala optimize: local prompt optimization pipeline
+
+actor "You" as User
+participant "ALA\n(local CLI)" as ALA
+participant "Ollama model\n(local AI)" as AI
+
+User -> ALA: Run: ala optimize "mixed-language prompt"\n(or stdin / --file / --intent)
+
+ALA -> ALA: Load and validate config
+ALA -> ALA: Protect technical spans\n(code, URLs, logs, commands, file paths)
+ALA -> ALA: Estimate input tokens with cl100k_base
+ALA -> ALA: Detect intent deterministically\n(bugfix, feature, testing, generic, ...)
+
+ALA -> AI: Rewrite protected prompt into concise English
+AI --> ALA: English prompt, empty reply, or error
+
+alt Ollama error, timeout, or empty reply
+  ALA --> User: stdout: original input unchanged
+  ALA --> User: stderr: warning + estimated metrics
+else Model returned text
+  ALA -> ALA: Validate placeholders and restore protected spans
+  alt Validation failed
+    ALA --> User: stdout: original input unchanged
+    ALA --> User: stderr: warning + fallback reason
+  else Valid output
+    ALA -> ALA: Estimate output tokens\nand mark optimized or translated
+    ALA --> User: stdout: English prompt only
+    ALA --> User: stderr: short summary and token estimate
+  end
+end
+
+note right of User
+  In /ala skill mode, fallback is stricter:
+  ALA emits no prompt text, so raw input is not
+  forwarded into Claude's task context.
+end note
+
+@enduml
